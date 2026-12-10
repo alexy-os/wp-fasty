@@ -6,29 +6,8 @@ name: Playground
 # when an upload fails or an asset does not come back identical through the Playground CORS proxy. Manual run: `gh workflow run playground.yml --repo alexy-os/wp-fasty` (or Actions → Playground → Run).
 
 on:
+  # Manual only (owner 2026-12-10): no schedule, no push builds. ModulY edge zips are picked up on the next manual run.
   workflow_dispatch:
-  # ModulY zips come from phpfasty/wpmodules release assets (edge); pick up new builds without a cross-repo token.
-  schedule:
-    - cron: '17 */2 * * *'
-  push:
-    branches: [main]
-    paths:
-      - "themes/**"
-      - "plugins/wpfasty-types/**"
-      - "plugins/wpfasty-builder/**"
-      - "tools/demo/**"
-      - "tools/builder/landings/**"
-      - "tools/matrix/**"
-      - "tools/playground-build.sh"
-      - "playground/*.json"
-      - "playground/shop/**"
-      - "tools/playground-release.sh"
-      - "presets/**"
-      - "manifests/examples/**"
-      - ".workspaces/theme-builder/**"
-      - "composer.json"
-      - "composer.lock"
-      - ".github/workflows/playground.yml"
 
 # one publish at a time; a newer push waits for the running one instead of racing it on the release assets
 concurrency:
