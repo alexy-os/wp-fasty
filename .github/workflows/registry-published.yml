@@ -5,12 +5,7 @@ name: Published registries
 # https://registry.buildy.tw/<latte|twig>/wpfasty/{v<version>,latest}/, and a real WordPress must import and render them
 # from that URL. Also daily and on demand. Network errors are retried; a mismatch fails this workflow only.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: "17 4 * * *"
+  # Manual only (owner 2026-12-10): no workflow_run after CI, no schedule.
   workflow_dispatch:
 
 concurrency:
